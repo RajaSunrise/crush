@@ -24,6 +24,7 @@ func init() {
 
 	rootCmd.Flags().BoolP("help", "h", false, "Help")
 	rootCmd.Flags().BoolP("yolo", "y", false, "Automatically accept all permissions (dangerous mode)")
+	rootCmd.Flags().StringP("theme", "t", "", "Set the theme")
 
 	rootCmd.AddCommand(runCmd)
 }
@@ -105,6 +106,11 @@ func setupApp(cmd *cobra.Command) (*app.App, error) {
 	cfg, err := config.Init(cwd, debug)
 	if err != nil {
 		return nil, err
+	}
+
+	theme, _ := cmd.Flags().GetString("theme")
+	if theme != "" {
+		cfg.Theme = theme
 	}
 
 	if cfg.Permissions == nil {

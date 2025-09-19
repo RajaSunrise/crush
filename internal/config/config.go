@@ -256,6 +256,8 @@ type Config struct {
 
 	Options *Options `json:"options,omitempty" jsonschema:"description=General application options"`
 
+	Theme string `json:"theme,omitempty" jsonschema:"description=The current theme,example=crush"`
+
 	Permissions *Permissions `json:"permissions,omitempty" jsonschema:"description=Permission settings for tool usage"`
 
 	// Internal
@@ -354,6 +356,10 @@ func (c *Config) UpdatePreferredModel(modelType SelectedModelType, model Selecte
 		return fmt.Errorf("failed to update preferred model: %w", err)
 	}
 	return nil
+}
+
+func (c *Config) Save() error {
+	return c.SetConfigField("theme", c.Theme)
 }
 
 func (c *Config) SetConfigField(key string, value any) error {

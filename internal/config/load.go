@@ -87,6 +87,13 @@ func Load(workingDir string, debug bool) (*Config, error) {
 		return nil, fmt.Errorf("failed to configure selected models: %w", err)
 	}
 	cfg.SetupAgents()
+
+	if cfg.Theme != "" {
+		if err := styles.DefaultManager().SetTheme(cfg.Theme); err != nil {
+			slog.Warn("failed to set theme", "theme", cfg.Theme, "error", err)
+		}
+	}
+
 	return cfg, nil
 }
 
